@@ -81,9 +81,9 @@
   --scrim: rgba(14, 23, 38, 0.38);
 
   /* 글 */
-  --font: "Wanted Sans Variable", "Wanted Sans", -apple-system, BlinkMacSystemFont,
-    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font: "NanumSquareNeo", "NanumSquare", "Nanum Gothic", "나눔고딕", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "Nanum Gothic Coding", "나눔고딕코딩", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --t-micro: 0.75rem; /* 12 */
   --t-small: 0.8125rem; /* 13 */
