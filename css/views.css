@@ -948,14 +948,39 @@ li.todo-link:hover {
 }
 
 .up-stop {
-  flex: none;
+  position: relative;
+  flex: 1 1 0;
   display: grid;
   justify-items: start;
+  align-content: start;
   gap: 2px;
   text-align: left;
-  padding: 4px 8px 8px 0;
+  padding: 4px 12px 8px 0;
   border-radius: 10px;
-  min-width: 118px;
+  min-width: 132px;
+}
+
+.up-stop::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  right: 8px;
+  top: 13px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rule-strong);
+}
+
+.up-stop[data-next="done"]::before {
+  background: var(--good);
+}
+
+.up-stop:last-child {
+  flex: 0 0 auto;
+}
+
+.up-stop:last-child::before {
+  display: none;
 }
 
 button.up-stop:hover .up-ver {
@@ -1008,19 +1033,6 @@ button.up-stop:hover .up-ver {
   font-size: var(--t-micro);
   color: var(--ink-3);
   white-space: nowrap;
-}
-
-.up-rail {
-  flex: 1 1 40px;
-  min-width: 28px;
-  height: 2px;
-  margin: 13px 12px 0 -96px;
-  background: var(--rule-strong);
-  transform: translateX(0);
-}
-
-.up-rail[data-s="done"] {
-  background: var(--good);
 }
 
 .up-detail {

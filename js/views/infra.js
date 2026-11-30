@@ -118,10 +118,10 @@ function upgrade(s) {
       ${stations
         .map((x, i) => {
           const inner = `<span class="up-dot" data-s="${x.state}">${x.state === "done" ? icon("check", 11, 3.500) : ""}</span><span class="up-ver mono">${esc(x.version)}</span><span class="up-kind">${esc(x.kind)}${x.count ? `, 점검 ${x.count}` : ""}</span>`;
-          const node = x.pick
-            ? `<button type="button" class="up-stop" data-ui="upgradeOpen" data-value="${x.version}" aria-pressed="${open.version === x.version}">${inner}</button>`
-            : `<div class="up-stop">${inner}</div>`;
-          return `${i ? `<span class="up-rail" data-s="${stations[i].state === "done" ? "done" : ""}"></span>` : ""}${node}`;
+          const next = stations[i + 1]?.state === "done" ? ' data-next="done"' : "";
+          return x.pick
+            ? `<button type="button" class="up-stop"${next} data-ui="upgradeOpen" data-value="${x.version}" aria-pressed="${open.version === x.version}">${inner}</button>`
+            : `<div class="up-stop"${next}>${inner}</div>`;
         })
         .join("")}
     </div>
