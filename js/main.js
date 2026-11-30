@@ -15,14 +15,22 @@ import * as projects from "./views/projects.js";
 import * as infra from "./views/infra.js";
 import * as security from "./views/security.js";
 
+// 메뉴 묶음. 묶음 하나가 왼쪽 메뉴에서 노선 하나가 된다.
+export const NAV_GROUPS = [
+  { key: "ops", label: "운영" },
+  { key: "dev", label: "개발" },
+  { key: "admin", label: "관리" },
+];
+
+// 새 메뉴를 추가하려면 여기에 한 줄을 넣는다: 주소 키, 이름, 묶음, 접힌 메뉴에 쓸 아이콘, 화면 모듈.
 export const ROUTES = [
-  { key: "overview", label: "관제", view: overview },
-  { key: "pipelines", label: "파이프라인", view: pipelines },
-  { key: "runners", label: "러너", view: runners },
-  { key: "code", label: "코드", view: code },
-  { key: "projects", label: "프로젝트", view: projects },
-  { key: "infra", label: "인프라", view: infra },
-  { key: "security", label: "보안", view: security },
+  { key: "overview", label: "관제", group: "ops", ico: "eye", view: overview },
+  { key: "pipelines", label: "파이프라인", group: "ops", ico: "flow", view: pipelines },
+  { key: "runners", label: "러너", group: "ops", ico: "cpu", view: runners },
+  { key: "infra", label: "인프라", group: "ops", ico: "server", view: infra },
+  { key: "code", label: "코드", group: "dev", ico: "merge", view: code },
+  { key: "projects", label: "프로젝트", group: "dev", ico: "box", view: projects },
+  { key: "security", label: "보안", group: "admin", ico: "shield", view: security },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -63,12 +71,12 @@ function renderTopbar() {
         <span class="brand-host" style="display:block">${esc(INSTANCE.host)}</span>
       </span>
     </a>
+    <button class="search-trigger" type="button" data-palette aria-label="검색 열기">
+      ${icon("search", 16)}<span>파이프라인, 프로젝트, 사람 찾기</span><kbd>${mac ? "⌘" : "Ctrl"} K</kbd>
+    </button>
     <div class="topbar-space"></div>
     <div class="topbar-tools">
       <span class="clock" id="clock" aria-hidden="true">${hhmmss(state.now)}</span>
-      <button class="search-trigger" type="button" data-palette aria-label="검색 열기">
-        ${icon("search", 16)}<span>파이프라인, 프로젝트, 사람 찾기</span><kbd>${mac ? "⌘" : "Ctrl"} K</kbd>
-      </button>
       <button class="live-toggle" type="button" data-action="toggleLive" aria-pressed="${state.live}" aria-label="실시간 갱신 ${state.live ? "멈추기" : "다시 시작"}">
         <i class="live-dot"></i><b>${state.live ? "실시간" : "멈춤"}</b>
       </button>
@@ -78,23 +86,71 @@ function renderTopbar() {
     </div>`;
 }
 
+const isCollapsed = () => document.documentElement.dataset.side === "collapsed";
+const isWide = () => window.matchMedia("(min-width: 1100px)").matches;
+
+function toggleSide() {
+  const next = isCollapsed() ? "open" : "collapsed";
+  if (next === "collapsed") document.documentElement.dataset.side = "collapsed";
+  else delete document.documentElement.dataset.side;
+  try {
+    localStorage.setItem("dash3-side", next);
+  } catch (e) {}
+  hideTip();
+  renderRoute();
+}
+
 let routeSrc = "";
+let routeShown = null;
 function renderRoute() {
   const rc = routeCounts(state);
-  const html =
-    `<div class="route-inner">` +
-    ROUTES.map((r, i) => {
-      const n = rc[r.key] || 0;
-      const cur = state.route === r.key;
-      return `${i ? '<span class="rail" aria-hidden="true"></span>' : ""}<a class="stop" href="#/${r.key}"${cur ? ' aria-current="page"' : ""}><span class="stop-dot" aria-hidden="true"></span>${esc(r.label)}${n ? `<span class="stop-count" aria-label="확인할 일 ${n}건">${n}</span>` : ""}</a>`;
-    }).join("") +
-    `</div>`;
+  const collapsed = isCollapsed();
+  let index = 0;
+  const groups = NAV_GROUPS.map((g) => {
+    const stops = ROUTES.filter((r) => r.group === g.key)
+      .map((r) => {
+        const n = rc[r.key] || 0;
+        const cur = state.route === r.key;
+        const rail = index++ ? '<span class="rail" aria-hidden="true"></span>' : "";
+        const tip = collapsed ? ` data-tip="${esc(r.label)}${n ? `\n확인할 일 ${n}건` : ""}"` : "";
+        return `${rail}<a class="stop" href="#/${r.key}"${cur ? ' aria-current="page"' : ""}${tip}><span class="stop-ico" aria-hidden="true">${icon(r.ico, 20, 1.800)}</span><span class="stop-dot" aria-hidden="true"></span><span class="stop-label">${esc(r.label)}</span>${n ? `<span class="stop-count"><span class="sr-only">확인할 일 </span>${n}<span class="sr-only">건</span></span>` : ""}</a>`;
+      })
+      .join("");
+    return stops ? `<div class="route-group" role="group" aria-label="${esc(g.label)}"><div class="route-group-name" aria-hidden="true">${esc(g.label)}</div><div class="route-stops">${stops}</div></div>` : "";
+  }).join("");
+  const html = `<div class="route-inner">
+    <a class="side-brand" href="#/overview" aria-label="GitLab 관제 첫 화면">
+      <span class="brand-mark">${MARK}</span>
+      <span class="side-brand-text">
+        <span class="brand-name" style="display:block">GitLab 관제</span>
+        <span class="brand-host" style="display:block">${esc(INSTANCE.host)}</span>
+      </span>
+    </a>
+    <div class="route-groups">${groups}</div>
+    <div class="side-foot">
+      <button class="side-toggle" type="button" data-side-toggle aria-expanded="${!collapsed}" aria-label="메뉴 ${collapsed ? "펼치기" : "접기"}"${collapsed ? ' data-tip="메뉴 펼치기"' : ""}>${icon("fold", 18)}<span>메뉴 접기</span></button>
+    </div>
+  </div>`;
   if (html !== routeSrc) {
-    const scroller = routeEl.firstElementChild;
-    const left = scroller ? scroller.scrollLeft : 0;
+    const old = routeEl.firstElementChild;
+    const left = old ? old.scrollLeft : 0;
+    const top = old ? old.scrollTop : 0;
+    const refocus = routeEl.contains(document.activeElement) ? (document.activeElement.matches("[data-side-toggle]") ? "[data-side-toggle]" : `.stop[href="${document.activeElement.getAttribute("href")}"]`) : null;
     routeEl.innerHTML = html;
-    routeEl.firstElementChild.scrollLeft = left;
+    const inner = routeEl.firstElementChild;
+    inner.scrollLeft = left;
+    inner.scrollTop = top;
     routeSrc = html;
+    if (refocus) routeEl.querySelector(refocus)?.focus({ preventScroll: true });
+  }
+  // 가로 띠에서는 화면을 옮길 때 지금 있는 역이 보이도록 띠를 민다.
+  if (routeShown !== state.route) {
+    routeShown = state.route;
+    if (!isWide()) {
+      const inner = routeEl.firstElementChild;
+      const cur = inner.querySelector('.stop[aria-current="page"]');
+      if (cur) inner.scrollLeft = Math.max(0, cur.offsetLeft - (inner.clientWidth - cur.offsetWidth) / 2);
+    }
   }
 }
 
@@ -259,6 +315,7 @@ document.addEventListener("click", (e) => {
   const t = e.target;
   if (t.closest("[data-palette]")) return openPalette(state, { go, toggleTheme });
   if (t.closest("[data-theme-toggle]")) return toggleTheme();
+  if (t.closest("[data-side-toggle]")) return toggleSide();
   const act = t.closest("[data-action]");
   if (act) {
     e.preventDefault();

@@ -16,6 +16,9 @@
       try {
         var t = localStorage.getItem("dash3-theme");
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        var s = localStorage.getItem("dash3-side");
+        // 고른 적이 없으면, 폭이 빠듯한 화면에서는 메뉴를 접어 둔다.
+        if (s === "collapsed" || (!s && window.innerWidth >= 1100 && window.innerWidth < 1280)) document.documentElement.dataset.side = "collapsed";
       } catch (e) {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,15 +26,15 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/eunchurn/NanumSquareNeo@0.0.6/woff2/NanumSquareNeoTTF-bRg.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/eunchurn/NanumSquareNeo@0.0.6/woff2/NanumSquareNeoTTF-dEb.woff2" />
-    <link rel="stylesheet" href="css/fonts.css?v=3" />
+    <link rel="stylesheet" href="css/fonts.css?v=4" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="css/tokens.css?v=3" />
-    <link rel="stylesheet" href="css/shell.css?v=3" />
-    <link rel="stylesheet" href="css/views.css?v=3" />
-    <link rel="modulepreload" href="js/main.js?v=3" />
+    <link rel="stylesheet" href="css/tokens.css?v=4" />
+    <link rel="stylesheet" href="css/shell.css?v=4" />
+    <link rel="stylesheet" href="css/views.css?v=4" />
+    <link rel="modulepreload" href="js/main.js?v=4" />
     <link rel="modulepreload" href="js/store.js" />
     <link rel="modulepreload" href="js/data.js" />
     <link rel="modulepreload" href="js/ui.js" />
@@ -54,6 +57,6 @@
     <noscript>
       <p style="padding: 24px">이 대시보드는 JavaScript가 켜져 있어야 동작합니다.</p>
     </noscript>
-    <script type="module" src="js/main.js?v=3"></script>
+    <script type="module" src="js/main.js?v=4"></script>
   </body>
 </html>
