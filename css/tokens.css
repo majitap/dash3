@@ -1,0 +1,190 @@
+/* ------------------------------------------------------------------
+   dash3 토큰
+   원칙: 색은 상태만 말한다. 정체성은 글자와 라벨이 맡는다.
+   종이(밝은 면) = 기록과 분석, 보드(어두운 면) = 지금 살아 있는 것.
+------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* 면 */
+  --paper: #f2f4f7;
+  --surface: #ffffff;
+  --sunken: #e8ecf1;
+  --hover: #eef1f5;
+
+  /* 잉크 */
+  --ink: #0e1726;
+  --ink-2: #414e63;
+  --ink-3: #5e6b80;
+  --ink-inverse: #ffffff;
+  --on-status: #ffffff;
+
+  /* 선 */
+  --rule: #dadfe7;
+  --rule-strong: #b8c0cc;
+
+  /* 상태 */
+  --run: #2a6df4;
+  --good: #0f9d58;
+  --warn: #e39400;
+  --crit: #d93838;
+  --idle: #8a94a6;
+  --run-wash: rgba(42, 109, 244, 0.1);
+  --good-wash: rgba(15, 157, 88, 0.11);
+  --warn-wash: rgba(227, 148, 0, 0.14);
+  --crit-wash: rgba(217, 56, 56, 0.1);
+  --idle-wash: rgba(138, 148, 166, 0.14);
+
+  /* 범주(정체성) 색: 저장소 종류, 커밋 유형처럼 상태가 아닌 구분에만 쓴다 */
+  --cat-1: #2a78d6;
+  --cat-2: #eb6834;
+  --cat-3: #1baf7a;
+  --cat-4: #eda100;
+  --cat-5: #e87ba4;
+
+  /* 양(많고 적음)을 나타내는 한 가지 색의 단계 */
+  --seq-0: #e8ecf1;
+  --seq-1: #cde2fb;
+  --seq-2: #86b6ef;
+  --seq-3: #3987e5;
+  --seq-4: #184f95;
+
+  /* 차트 */
+  --chart-grid: #e3e7ed;
+  --chart-axis: #b8c0cc;
+  --chart-neutral: #7f8ca3;
+  --chart-neutral-soft: #c3ccd8;
+
+  /* 관제 보드: 테마와 무관하게 늘 어둡다 */
+  --board: #0c1424;
+  --board-raise: #131d33;
+  --board-rule: #1f2b45;
+  --board-track: #2e3d5e;
+  --board-ink: #e6ecf7;
+  --board-ink-2: #a3b0c8;
+  --board-ink-3: #7686a3;
+  --board-run: #6b98ff;
+  --board-good: #34c773;
+  --board-warn: #ffb224;
+  --board-crit: #ff6161;
+  --board-edge: transparent;
+
+  /* 형태 */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  --shadow-pop: 0 18px 50px -12px rgba(14, 23, 38, 0.28), 0 2px 6px rgba(14, 23, 38, 0.08);
+  --scrim: rgba(14, 23, 38, 0.38);
+
+  /* 글 */
+  --font: "Wanted Sans Variable", "Wanted Sans", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --t-micro: 0.75rem; /* 12 */
+  --t-small: 0.8125rem; /* 13 */
+  --t-body: 0.9063rem; /* 14.5 */
+  --t-lead: 1rem; /* 16 */
+  --t-h3: 1.0625rem; /* 17 */
+  --t-h2: 1.3125rem; /* 21 */
+  --t-fig: 2.125rem; /* 34 */
+  --t-hero: clamp(1.75rem, 1.1rem + 2.3vw, 3.25rem);
+
+  --gutter: clamp(16px, 3.4vw, 44px);
+  --maxw: 1520px;
+}
+
+/* 어두운 테마: OS 설정을 따르되, 사용자가 고른 테마가 항상 이긴다 */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --paper: #090e19;
+    --surface: #101829;
+    --sunken: #172135;
+    --hover: #151f33;
+    --ink: #e8edf6;
+    --ink-2: #aab5c8;
+    --ink-3: #8491a8;
+    --ink-inverse: #0e1726;
+    --on-status: #08101e;
+    --rule: #1e293d;
+    --rule-strong: #34425c;
+    --run: #6b98ff;
+    --good: #34c773;
+    --warn: #ffb224;
+    --crit: #ff6161;
+    --idle: #7c899d;
+    --run-wash: rgba(107, 152, 255, 0.14);
+    --good-wash: rgba(52, 199, 115, 0.13);
+    --warn-wash: rgba(255, 178, 36, 0.14);
+    --crit-wash: rgba(255, 97, 97, 0.14);
+    --idle-wash: rgba(124, 137, 157, 0.18);
+    --cat-1: #3987e5;
+    --cat-2: #d95926;
+    --cat-3: #199e70;
+    --cat-4: #c98500;
+    --cat-5: #d55181;
+    --seq-0: #172135;
+    --seq-1: #173a6b;
+    --seq-2: #256abf;
+    --seq-3: #5598e7;
+    --seq-4: #b7d3f6;
+    --chart-grid: #1b2639;
+    --chart-axis: #34425c;
+    --chart-neutral: #5f6e88;
+    --chart-neutral-soft: #2a3750;
+    --board: #0e172a;
+    --board-raise: #152038;
+    --board-edge: #1f2b45;
+    --shadow-pop: 0 18px 50px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --scrim: rgba(3, 6, 12, 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #090e19;
+  --surface: #101829;
+  --sunken: #172135;
+  --hover: #151f33;
+  --ink: #e8edf6;
+  --ink-2: #aab5c8;
+  --ink-3: #8491a8;
+  --ink-inverse: #0e1726;
+  --on-status: #08101e;
+  --rule: #1e293d;
+  --rule-strong: #34425c;
+  --run: #6b98ff;
+  --good: #34c773;
+  --warn: #ffb224;
+  --crit: #ff6161;
+  --idle: #7c899d;
+  --run-wash: rgba(107, 152, 255, 0.14);
+  --good-wash: rgba(52, 199, 115, 0.13);
+  --warn-wash: rgba(255, 178, 36, 0.14);
+  --crit-wash: rgba(255, 97, 97, 0.14);
+  --idle-wash: rgba(124, 137, 157, 0.18);
+  --cat-1: #3987e5;
+  --cat-2: #d95926;
+  --cat-3: #199e70;
+  --cat-4: #c98500;
+  --cat-5: #d55181;
+  --seq-0: #172135;
+  --seq-1: #173a6b;
+  --seq-2: #256abf;
+  --seq-3: #5598e7;
+  --seq-4: #b7d3f6;
+  --chart-grid: #1b2639;
+  --chart-axis: #34425c;
+  --chart-neutral: #5f6e88;
+  --chart-neutral-soft: #2a3750;
+  --board: #0e172a;
+  --board-raise: #152038;
+  --board-edge: #1f2b45;
+  --shadow-pop: 0 18px 50px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --scrim: rgba(3, 6, 12, 0.6);
+}
